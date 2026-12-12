@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: eudr
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d eudr"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    image: eudr-api:local
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/eudr
+    ports:
+      - "8000:8000" # interactive API docs at http://localhost:8000/docs
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # One-off job: loads the sample deforestation alerts, then exits.
+  # Safe to run on every start: the loader upserts, so nothing is duplicated.
+  seed:
+    image: eudr-api:local
+    command: >
+      python -m app.cli load-alerts /data/deforestation_alerts.geojson
+      --source SAMPLE --date-field detected_on --id-field alert_id
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/eudr
+    volumes:
+      - ./data/sample:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+    restart: "no"
+
+  web:
+    build: ./frontend
+    environment:
+      # The web app proxies /api/* to this address (server side, inside the Docker network).
+      API_INTERNAL_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
