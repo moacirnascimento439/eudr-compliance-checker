@@ -1,9 +1,8 @@
 {
   "name": "EUDR Compliance Checker",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
-  },
+  // Codespaces' default image: Docker, Python and Node are preinstalled and the image is
+  // cached on Codespaces hosts, so the environment starts quickly.
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
   "hostRequirements": { "cpus": 2, "memory": "4gb" },
   "postStartCommand": "docker compose up -d --build",
   "forwardPorts": [3000, 8000],
