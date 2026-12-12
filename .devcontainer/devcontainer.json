@@ -4,7 +4,8 @@
   // cached on Codespaces hosts, so the environment starts quickly.
   "image": "mcr.microsoft.com/devcontainers/universal:2",
   "hostRequirements": { "cpus": 2, "memory": "4gb" },
-  "postStartCommand": "docker compose up -d --build",
+  // Wait for the Docker daemon (it can still be starting when this runs), then start everything.
+  "postStartCommand": "bash -c 'for i in $(seq 1 60); do docker info >/dev/null 2>&1 && break; sleep 2; done; docker compose up -d --build'",
   "forwardPorts": [3000, 8000],
   "portsAttributes": {
     "3000": { "label": "Web app", "onAutoForward": "openBrowser" },
