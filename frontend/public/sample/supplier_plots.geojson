@@ -1,0 +1,311 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "FAZ-001",
+        "supplier": "Demo Coffee Co-op",
+        "note": "no deforestation"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -46.989000000000004,
+              -18.939
+            ],
+            [
+              -46.981,
+              -18.939
+            ],
+            [
+              -46.981,
+              -18.931
+            ],
+            [
+              -46.989000000000004,
+              -18.931
+            ],
+            [
+              -46.989000000000004,
+              -18.939
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "FAZ-002",
+        "supplier": "Demo Coffee Co-op",
+        "note": "clearing before 2020 cut-off"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -46.977000000000004,
+              -18.939
+            ],
+            [
+              -46.969,
+              -18.939
+            ],
+            [
+              -46.969,
+              -18.931
+            ],
+            [
+              -46.977000000000004,
+              -18.931
+            ],
+            [
+              -46.977000000000004,
+              -18.939
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "FAZ-003",
+        "supplier": "Demo Coffee Co-op",
+        "note": "large clearing after cut-off"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -46.965,
+              -18.939
+            ],
+            [
+              -46.957,
+              -18.939
+            ],
+            [
+              -46.957,
+              -18.931
+            ],
+            [
+              -46.965,
+              -18.931
+            ],
+            [
+              -46.965,
+              -18.939
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "FAZ-004",
+        "supplier": "Demo Coffee Co-op",
+        "note": "overlapping alerts"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -46.989000000000004,
+              -18.951
+            ],
+            [
+              -46.981,
+              -18.951
+            ],
+            [
+              -46.981,
+              -18.943
+            ],
+            [
+              -46.989000000000004,
+              -18.943
+            ],
+            [
+              -46.989000000000004,
+              -18.951
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "FAZ-005",
+        "supplier": "Demo Coffee Co-op",
+        "note": "boundary sliver"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -46.977000000000004,
+              -18.951
+            ],
+            [
+              -46.969,
+              -18.951
+            ],
+            [
+              -46.969,
+              -18.943
+            ],
+            [
+              -46.977000000000004,
+              -18.943
+            ],
+            [
+              -46.977000000000004,
+              -18.951
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "FAZ-006",
+        "supplier": "Demo Coffee Co-op",
+        "note": "neighbouring clearing only"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -46.965,
+              -18.951
+            ],
+            [
+              -46.957,
+              -18.951
+            ],
+            [
+              -46.957,
+              -18.943
+            ],
+            [
+              -46.965,
+              -18.943
+            ],
+            [
+              -46.965,
+              -18.951
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "FAZ-007",
+        "supplier": "Demo Coffee Co-op",
+        "note": "two parcels"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -46.989000000000004,
+                -18.963
+              ],
+              [
+                -46.9855,
+                -18.963
+              ],
+              [
+                -46.9855,
+                -18.955000000000002
+              ],
+              [
+                -46.989000000000004,
+                -18.955000000000002
+              ],
+              [
+                -46.989000000000004,
+                -18.963
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -46.9845,
+                -18.963
+              ],
+              [
+                -46.981,
+                -18.963
+              ],
+              [
+                -46.981,
+                -18.955000000000002
+              ],
+              [
+                -46.9845,
+                -18.955000000000002
+              ],
+              [
+                -46.9845,
+                -18.963
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plot_id": "FAZ-008",
+        "supplier": "Demo Coffee Co-op",
+        "note": "invalid geometry, repaired"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -46.977000000000004,
+              -18.963
+            ],
+            [
+              -46.969,
+              -18.955000000000002
+            ],
+            [
+              -46.969,
+              -18.963
+            ],
+            [
+              -46.977000000000004,
+              -18.955000000000002
+            ],
+            [
+              -46.977000000000004,
+              -18.963
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
